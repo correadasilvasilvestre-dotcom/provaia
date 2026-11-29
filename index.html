@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>ProvaIA — transforme PDFs em simulados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">P</span><span>Prova<span class="brand-accent">IA</span></span></a>
+      <div class="side-label">MENU PRINCIPAL</div>
+      <button class="nav-item active" data-view="home"><span>▦</span> Visão geral</button>
+      <button class="nav-item" data-view="history"><span>◷</span> Meu histórico</button>
+      <div class="sidebar-bottom"><div class="mini-avatar">✦</div><div><b>Seu espaço de estudos</b><small>Aprenda no seu ritmo</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="mobile-brand">Prova<span>IA</span></div><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Visão geral</b></div><div class="top-right"><span class="status-dot"></span> IA pronta para estudar</div></header>
+      <section id="homeView" class="view">
+        <div class="welcome-row"><div><div class="eyebrow">SEU ASSISTENTE DE ESTUDOS</div><h1>Estude melhor.<br><span>Vá mais longe.</span></h1><p class="subtitle">Transforme qualquer prova em PDF em um simulado interativo com correção e feedback inteligente.</p></div><div class="hero-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-card"><div class="art-check">✓</div><div class="art-lines"><i></i><i></i><i></i></div><div class="art-score">+ 92%</div></div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span></div></div>
+
+        <div class="section-heading"><div><h2>Comece por aqui</h2><p>Envie seu material e deixe a IA preparar tudo para você.</p></div><span class="step-pill">01 <i>—</i> 03</span></div>
+        <section class="upload-card">
+          <div class="upload-copy"><div class="upload-icon">↑</div><div><h3>Envie sua prova em PDF</h3><p>Extraímos o conteúdo e organizamos as questões automaticamente.</p></div></div>
+          <label class="dropzone" id="dropzone" for="pdfInput">
+            <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+            <div class="file-icon">PDF</div><b id="fileTitle">Arraste seu PDF até aqui</b><span id="fileHint">ou <u>clique para escolher um arquivo</u></span><small>Tamanho máximo: 20 MB</small>
+          </label>
+          <div class="upload-footer"><span><span class="shield">◆</span> Seu arquivo é processado para gerar o simulado.</span><button id="generateBtn" class="primary-btn" disabled>Gerar questionário <span>→</span></button></div>
+          <div id="uploadError" class="error-msg" role="alert"></div>
+        </section>
+        <div class="feature-grid"><article class="feature"><div class="feature-icon purple">▤</div><b>Questões organizadas</b><p>A IA identifica perguntas e alternativas no documento.</p></article><article class="feature"><div class="feature-icon blue">◎</div><b>Correção inteligente</b><p>Descubra sua nota e entenda cada resposta.</p></article><article class="feature"><div class="feature-icon orange">↗</div><b>Plano de melhoria</b><p>Saiba quais assuntos merecem mais atenção.</p></article></div>
+        <div class="privacy-note">✦ <b>Dica:</b> PDFs com texto selecionável funcionam melhor. Documentos escaneados podem precisar de OCR.</div>
+      </section>
+
+      <section id="quizView" class="view hidden">
+        <div class="quiz-top"><button class="back-btn" id="backHome">← Voltar</button><span class="quiz-tag">SIMULADO COM IA</span></div>
+        <div class="quiz-heading"><div><div class="eyebrow">HORA DE TESTAR SEU CONHECIMENTO</div><h1 id="quizTitle">Seu simulado</h1><p id="quizSummary" class="subtitle"></p></div><div class="question-count" id="questionCount">01 / 10</div></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="question-card"><div class="question-meta"><span id="questionNumber">QUESTÃO 01</span><span id="topicTag">Tópico</span></div><h2 id="questionText"></h2><div id="optionsList" class="options-list"></div><div class="question-actions"><button id="prevBtn" class="secondary-btn">← Anterior</button><button id="nextBtn" class="primary-btn">Próxima questão →</button><button id="finishBtn" class="primary-btn hidden">Finalizar simulado ✓</button></div></div>
+        <div class="quiz-footnote">Suas respostas são guardadas enquanto você realiza este simulado.</div>
+      </section>
+
+      <section id="resultView" class="view hidden">
+        <div class="result-header"><div class="eyebrow">SEU DESEMPENHO</div><h1>Você concluiu! <span>✦</span></h1><p class="subtitle">Veja como foi e descubra o que estudar a seguir.</p></div>
+        <div class="result-grid"><div class="score-card"><div class="score-label">SUA NOTA</div><div class="score-number" id="scoreNumber">0<span>%</span></div><div class="score-caption" id="scoreCaption">Continue praticando!</div><div class="score-ring" id="scoreRing"><span>✦</span></div></div><div class="stats-card"><div class="stat"><span class="stat-icon green">✓</span><div><b id="correctStat">0</b><small>Questões corretas</small></div></div><div class="stat"><span class="stat-icon red">×</span><div><b id="wrongStat">0</b><small>Questões incorretas</small></div></div><div class="stat"><span class="stat-icon violet">◷</span><div><b id="totalStat">0</b><small>Total de questões</small></div></div></div></div>
+        <div class="feedback-card"><div class="feedback-title"><div class="feature-icon purple">✧</div><div><h2>Seu diagnóstico de aprendizagem</h2><p>Um resumo dos pontos que merecem sua atenção.</p></div></div><div id="studyFeedback"></div></div>
+        <div class="review-heading"><div><h2>Correção questão por questão</h2><p>Entenda o raciocínio por trás de cada resposta.</p></div><button class="text-btn" id="newQuiz">+ Novo simulado</button></div>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+
+      <section id="historyView" class="view hidden"><div class="eyebrow">SUA EVOLUÇÃO</div><h1>Meu histórico</h1><p class="subtitle">Acompanhe seus simulados anteriores neste navegador.</p><div id="historyList" class="history-list"></div></section>
+      <footer>ProvaIA <span>•</span> Seu próximo acerto começa com uma boa revisão.</footer>
+    </main>
+  </div>
+  <div id="loadingOverlay" class="loading-overlay hidden"><div class="loader-card"><div class="spinner"></div><h3>Preparando seu simulado</h3><p id="loadingText">Lendo o PDF e identificando as questões...</p><div class="loading-bar"><i></i></div><small>Isso pode levar alguns instantes</small></div></div>
+  <script src="/app.js"></script>
+</body></html>
